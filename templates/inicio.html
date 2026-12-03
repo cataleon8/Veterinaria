@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare | Clínica Veterinaria</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #218c74;
+            --verde-oscuro: #176b59;
+            --fondo: #f5faf8;
+            --texto: #243b35;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        section[id],
+        header[id] {
+            scroll-margin-top: 85px;
+        }
+
+        .navbar {
+            background-color: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            color: var(--verde) !important;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #43564f;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--verde);
+        }
+
+        .hero {
+            padding: 90px 0;
+            background: linear-gradient(135deg, #e0f5ed, #f7fcf9);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.15;
+        }
+
+        .hero h1 span {
+            color: var(--verde);
+        }
+
+        .hero p {
+            color: #61736c;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .pet-icon {
+            font-size: 115px;
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border-radius: 35px;
+            box-shadow: 0 15px 40px rgba(33, 140, 116, 0.12);
+        }
+
+        .btn-petcare {
+            background-color: var(--verde);
+            color: white;
+            border-radius: 10px;
+            padding: 12px 24px;
+            font-weight: bold;
+            border: none;
+        }
+
+        .btn-petcare:hover {
+            background-color: var(--verde-oscuro);
+            color: white;
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: var(--texto);
+        }
+
+        .service-card {
+            height: 100%;
+            border: none;
+            border-radius: 18px;
+            padding: 25px;
+            background: white;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.04);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .service-icon {
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #e4f5ee;
+            border-radius: 16px;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .service-card p {
+            color: #718078;
+            line-height: 1.7;
+        }
+
+        .product-card {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            position: relative;
+            height: 220px;
+            background: #eef7f3;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .product-tag {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(33, 140, 116, 0.94);
+            color: white;
+            font-size: 0.75rem;
+            font-weight: bold;
+            padding: 5px 11px;
+            border-radius: 50px;
+        }
+
+        .product-body {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            padding: 20px;
+        }
+
+        .product-body h3 {
+            font-size: 1.12rem;
+            font-weight: bold;
+        }
+
+        .product-body p {
+            color: #718078;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .product-price {
+            color: var(--verde-oscuro);
+            font-size: 1.2rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .cart-badge {
+            background: white;
+            color: var(--verde);
+            font-size: 0.75rem;
+        }
+
+        .emergency {
+            background-color: #fff0ee;
+        }
+
+        footer {
+            background: #203c34;
+            color: white;
+            padding: 25px 0;
+        }
+
+        footer p {
+            margin: 0;
+            color: #d4e5de;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                🐾 PetCare
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#servicios">Servicios</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#productos">Productos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'adopcion' %}">
+                            Adopción
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'registro_clientes' %}">
+                            Clientes
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'veterinarios' %}">
+                            Veterinarios
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'citas' %}">
+                            Citas médicas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-petcare" href="{% url 'carrito' %}">
+                            🛒 Carrito
+                            <span class="badge rounded-pill cart-badge">
+                                {{ carrito_cantidad }}
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mensajes del carrito -->
+    {% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show"
+             role="alert">
+            {{ message }}
+            <button type="button" class="btn-close"
+                    data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Sección de bienvenida -->
+    <header class="hero" id="inicio">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-7">
+                    <p class="text-uppercase fw-bold mb-2"
+                       style="color: var(--verde);">
+                        Cuidamos de quienes amas
+                    </p>
+
+                    <h1>
+                        Su bienestar es nuestra
+                        <span>prioridad.</span>
+                    </h1>
+
+                    <p class="mt-4 mb-4">
+                        En PetCare ofrecemos atención veterinaria
+                        integral, cariño y compromiso para que tus
+                        compañeros de vida crezcan sanos y felices.
+                    </p>
+
+                    <a href="#servicios" class="btn btn-petcare">
+                        Conoce nuestros servicios →
+                    </a>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="pet-icon" aria-label="Perro y gato">
+                        🐶🐱
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Tarjetas de servicios -->
+    <section class="py-5" id="servicios">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <p class="fw-bold text-uppercase"
+                   style="color: var(--verde);">
+                    Atención integral
+                </p>
+
+                <h2 class="section-title">
+                    Nuestros servicios
+                </h2>
+
+                <p class="text-secondary mt-3">
+                    Todo lo que tu mascota necesita para estar saludable.
+                </p>
+            </div>
+
+            <div class="row g-4">
+
+                <!-- Consulta veterinaria -->
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">🩺</div>
+                        <h3>Consulta veterinaria</h3>
+                        <p>
+                            Revisamos la salud de tu mascota, evaluamos
+                            sus síntomas y te orientamos sobre los
+                            cuidados que necesita.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Vacunación -->
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon">💉</div>
+                        <h3>Vacunación</h3>
+                        <p>
+                            Protegemos a tu compañero con planes de
+                            vacunación y prevención adaptados a su
+                            edad y necesidades.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Urgencias -->
+                <div class="col-md-4">
+                    <div class="service-card">
+                        <div class="service-icon emergency">❤️‍🩹</div>
+                        <h3>Urgencias veterinarias</h3>
+                        <p>
+                            Atención prioritaria para situaciones que
+                            requieren valoración veterinaria rápida.
+                            Comunícate con la clínica para confirmar
+                            la disponibilidad.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Tienda de productos -->
+    <section class="py-5" id="productos">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <p class="fw-bold text-uppercase"
+                   style="color: var(--verde);">
+                    Tienda PetCare
+                </p>
+
+                <h2 class="section-title">
+                    Productos
+                </h2>
+
+                <p class="text-secondary mt-3">
+                    Productos seleccionados para cuidar y consentir a tu mascota.
+                </p>
+            </div>
+
+            <div class="row g-4">
+                {% for producto in productos %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="product-card">
+                        <div class="product-image">
+                            <img src="{{ producto.imagen_url }}"
+                                 alt="{{ producto.nombre }}"
+                                 loading="lazy">
+                            <span class="product-tag">
+                                {{ producto.etiqueta }}
+                            </span>
+                        </div>
+
+                        <div class="product-body">
+                            <h3>{{ producto.nombre }}</h3>
+
+                            <p>{{ producto.descripcion }}</p>
+
+                            {% if producto.en_carrito %}
+                            <div class="mb-2">
+                                <span class="badge text-bg-success">
+                                    En el carrito: {{ producto.en_carrito }}
+                                </span>
+                            </div>
+                            {% endif %}
+
+                            <div class="d-flex align-items-center justify-content-between gap-3">
+                                <span class="product-price">
+                                    {{ producto.precio_fmt }}
+                                </span>
+
+                                <form method="post"
+                                      action="{% url 'agregar_al_carrito' producto.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit"
+                                            class="btn btn-petcare btn-sm">
+                                        Añadir al carrito
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{% url 'carrito' %}" class="btn btn-outline-success">
+                    Ver mi carrito 🛒
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container text-center">
+            <h5 class="fw-bold mb-2">🐾 PetCare</h5>
+            <p>Amor, cuidado y salud para tus mejores amigos.</p>
+            <p class="mt-3">
+                &copy; 2026 PetCare. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript para el menú adaptable -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

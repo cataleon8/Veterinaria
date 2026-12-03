@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nuestros veterinarios | PetCare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #218c74;
+            --verde-oscuro: #176b59;
+            --fondo: #f5faf8;
+            --texto: #243b35;
+        }
+
+        body {
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            color: var(--verde) !important;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #43564f;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--verde);
+        }
+
+        .hero {
+            padding: 55px 0;
+            background: linear-gradient(135deg, #e0f5ed, #f7fcf9);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 3rem);
+        }
+
+        .hero p {
+            color: #61736c;
+            max-width: 650px;
+            margin: 15px auto 0;
+            line-height: 1.8;
+        }
+
+        .section-label {
+            color: var(--verde);
+            text-transform: uppercase;
+            font-weight: bold;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .vet-card {
+            height: 100%;
+            background: white;
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.25s, box-shadow 0.25s;
+        }
+
+        .vet-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.09);
+        }
+
+        .vet-photo {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            object-position: center 30%;
+            background: #e0f5ed;
+        }
+
+        .vet-card .card-body {
+            padding: 25px;
+        }
+
+        .vet-name {
+            font-size: 1.3rem;
+            font-weight: 750;
+        }
+
+        .specialty {
+            display: inline-block;
+            padding: 7px 12px;
+            background: #e4f5ee;
+            color: var(--verde-oscuro);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .schedule {
+            background: #f5faf8;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 18px;
+        }
+
+        .schedule-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .schedule p {
+            color: #61736c;
+            margin-bottom: 5px;
+            font-size: 0.93rem;
+        }
+
+        .schedule p:last-child {
+            margin-bottom: 0;
+        }
+
+        footer {
+            background: #203c34;
+            color: #d4e5de;
+            padding: 25px 0;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                🐾 PetCare
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'inicio' %}">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'registro_clientes' %}">
+                            Registro de clientes
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active"
+                           href="{% url 'veterinarios' %}">
+                            Veterinarios
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado -->
+    <header class="hero">
+        <div class="container">
+            <div class="section-label mb-3">
+                Nuestro equipo
+            </div>
+
+            <h1>Conoce a nuestros veterinarios</h1>
+
+            <p>
+                Profesionales comprometidos con la salud y el bienestar
+                de tus mascotas. Cada uno aporta conocimientos y
+                experiencia para brindarles una atención integral.
+            </p>
+        </div>
+    </header>
+
+    <!-- Directorio -->
+    <main class="container py-5">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">Especialistas PetCare</h2>
+            <p class="text-secondary">
+                Encuentra el profesional adecuado para tu compañero.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Veterinaria 1 -->
+            <div class="col-md-6 col-lg-4">
+                <article class="card vet-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80"
+                        class="vet-photo"
+                        alt="Fotografía ilustrativa de una profesional de la salud"
+                        loading="lazy">
+
+                    <div class="card-body">
+                        <h3 class="vet-name">Dra. Laura Martínez</h3>
+
+                        <div class="specialty">
+                            Medicina de caninos y felinos
+                        </div>
+
+                        <p class="text-secondary">
+                            Atención general, chequeos preventivos
+                            y seguimiento de la salud de perros y gatos.
+                        </p>
+
+                        <div class="schedule">
+                            <div class="schedule-title">
+                                🕒 Horario de atención
+                            </div>
+                            <p>Lunes a viernes: 8:00 a. m. – 2:00 p. m.</p>
+                            <p>Sábados: 8:00 a. m. – 12:00 p. m.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Veterinario 2 -->
+            <div class="col-md-6 col-lg-4">
+                <article class="card vet-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80"
+                        class="vet-photo"
+                        alt="Fotografía ilustrativa de un profesional de la salud"
+                        loading="lazy">
+
+                    <div class="card-body">
+                        <h3 class="vet-name">Dr. Andrés Rodríguez</h3>
+
+                        <div class="specialty">
+                            Cirugía veterinaria
+                        </div>
+
+                        <p class="text-secondary">
+                            Evaluación prequirúrgica, procedimientos
+                            quirúrgicos y seguimiento posoperatorio.
+                        </p>
+
+                        <div class="schedule">
+                            <div class="schedule-title">
+                                🕒 Horario de atención
+                            </div>
+                            <p>Lunes a viernes: 9:00 a. m. – 5:00 p. m.</p>
+                            <p>Sábados: 9:00 a. m. – 1:00 p. m.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Veterinaria 3 -->
+            <div class="col-md-6 col-lg-4">
+                <article class="card vet-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80"
+                        class="vet-photo"
+                        alt="Fotografía ilustrativa de una profesional"
+                        loading="lazy">
+
+                    <div class="card-body">
+                        <h3 class="vet-name">Dra. Camila Torres</h3>
+
+                        <div class="specialty">
+                            Animales exóticos
+                        </div>
+
+                        <p class="text-secondary">
+                            Orientación y atención especializada para
+                            conejos, cobayas, aves y otros animales
+                            exóticos, según sus necesidades.
+                        </p>
+
+                        <div class="schedule">
+                            <div class="schedule-title">
+                                🕒 Horario de atención
+                            </div>
+                            <p>Martes a viernes: 10:00 a. m. – 6:00 p. m.</p>
+                            <p>Sábados: 8:00 a. m. – 12:00 p. m.</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container text-center">
+            <h5 class="fw-bold mb-2">🐾 PetCare</h5>
+            <p>Amor, cuidado y salud para tus mejores amigos.</p>
+            <p class="mt-3">&copy; 2026 PetCare.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

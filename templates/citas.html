@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Programar una cita | PetCare</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --verde: #218c74;
+            --verde-oscuro: #176b59;
+            --fondo: #f5faf8;
+            --texto: #243b35;
+        }
+
+        body {
+            background: var(--fondo);
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            background: white;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .navbar-brand {
+            color: var(--verde) !important;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #43564f;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--verde);
+        }
+
+        .hero {
+            padding: 45px 0;
+            background: linear-gradient(135deg, #e0f5ed, #f7fcf9);
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+        }
+
+        .hero p {
+            color: #61736c;
+            line-height: 1.7;
+        }
+
+        .appointment-card {
+            background: white;
+            border: none;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-label {
+            font-weight: 600;
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border-radius: 9px;
+            border-color: #dce6e1;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--verde);
+            box-shadow: 0 0 0 0.2rem rgba(33, 140, 116, 0.12);
+        }
+
+        .btn-petcare {
+            background: var(--verde);
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 12px 22px;
+            font-weight: bold;
+        }
+
+        .btn-petcare:hover {
+            background: var(--verde-oscuro);
+            color: white;
+        }
+
+        .info-box {
+            background: #eaf6f0;
+            border-radius: 12px;
+            padding: 18px;
+            color: #365b4c;
+        }
+
+        .confirmation {
+            display: none;
+            background: #e4f5ee;
+            border: 1px solid #b9dfcd;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        footer {
+            background: #203c34;
+            color: #d4e5de;
+            padding: 25px 0;
+            margin-top: 35px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Menú de navegación -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'inicio' %}">
+                🐾 PetCare
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir menú">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto gap-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'inicio' %}">
+                            Inicio
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'adopcion' %}">
+                            Adopciones
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{% url 'citas' %}">
+                            Citas médicas
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'registro_clientes' %}">
+                            Clientes
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Encabezado -->
+    <header class="hero">
+        <div class="container">
+            <p class="text-uppercase fw-bold mb-2"
+               style="color: var(--verde);">
+                Cuidado para tu mejor amigo
+            </p>
+
+            <h1>Programa una cita médica 🩺</h1>
+
+            <p class="mb-0">
+                Cuéntanos qué necesita tu mascota y sugiere la fecha
+                y hora que más te convengan.
+            </p>
+        </div>
+    </header>
+
+    <!-- Formulario de citas -->
+    <main class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="appointment-card p-4 p-md-5">
+
+                    <div class="info-box mb-4">
+                        <strong>🐶🐱 ¡Estamos para ayudarte!</strong>
+                        <p class="mb-0 mt-2">
+                            Completa los datos para simular la solicitud
+                            de una cita veterinaria.
+                        </p>
+                    </div>
+
+                    <form id="formCita">
+
+                        <!-- Nombre de la mascota -->
+                        <div class="mb-4">
+                            <label for="nombreMascota"
+                                   class="form-label">
+                                Nombre de la mascota *
+                            </label>
+
+                            <input type="text"
+                                   class="form-control"
+                                   id="nombreMascota"
+                                   name="nombre_mascota"
+                                   placeholder="Ej. Max"
+                                   maxlength="100"
+                                   required>
+                        </div>
+
+                        <!-- Tipo de servicio -->
+                        <div class="mb-4">
+                            <label for="servicio" class="form-label">
+                                Servicio requerido *
+                            </label>
+
+                            <select class="form-select"
+                                    id="servicio"
+                                    name="servicio"
+                                    required>
+                                <option value="" selected disabled>
+                                    Selecciona un servicio
+                                </option>
+                                <option value="Consulta general">
+                                    Consulta general
+                                </option>
+                                <option value="Vacunación">
+                                    Vacunación
+                                </option>
+                                <option value="Cirugía">
+                                    Cirugía
+                                </option>
+                                <option value="Urgencias">
+                                    Urgencias veterinarias
+                                </option>
+                            </select>
+                        </div>
+
+                        <!-- Fecha y hora -->
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label for="fecha" class="form-label">
+                                    Fecha sugerida *
+                                </label>
+
+                                <input type="date"
+                                       class="form-control"
+                                       id="fecha"
+                                       name="fecha"
+                                       required>
+                            </div>
+
+                            <div class="col-md-6 mb-4">
+                                <label for="hora" class="form-label">
+                                    Hora sugerida *
+                                </label>
+
+                                <input type="time"
+                                       class="form-control"
+                                       id="hora"
+                                       name="hora"
+                                       required>
+                            </div>
+                        </div>
+
+                        <p class="text-secondary small">
+                            * Todos los campos son obligatorios.
+                            La fecha y hora son una sugerencia, no una
+                            reserva confirmada.
+                        </p>
+
+                        <button type="submit"
+                                class="btn btn-petcare w-100">
+                            Solicitar cita
+                        </button>
+
+                    </form>
+
+                    <!-- Confirmación interactiva -->
+                    <div id="confirmacion"
+                         class="confirmation mt-4"
+                         role="status"
+                         aria-live="polite"
+                         tabindex="-1">
+
+                        <h2 class="h5 fw-bold">
+                            ¡Solicitud simulada correctamente! 🐾
+                        </h2>
+
+                        <p>
+                            Estos son los datos de tu solicitud:
+                        </p>
+
+                        <ul id="resumenCita" class="mb-3"></ul>
+
+                        <p class="mb-0">
+                            Recuerda que esta demostración no guarda
+                            los datos ni confirma una cita real.
+                        </p>
+
+                        <button type="button"
+                                id="nuevaCita"
+                                class="btn btn-outline-success mt-3">
+                            Solicitar otra cita
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <div class="container text-center">
+            <h5 class="fw-bold mb-2">🐾 PetCare</h5>
+            <p>Amor, cuidado y salud para tus mejores amigos.</p>
+            <p class="mt-3">&copy; 2026 PetCare.</p>
+        </div>
+    </footer>
+
+    <script>
+        const formulario = document.getElementById('formCita');
+        const fecha = document.getElementById('fecha');
+        const confirmacion = document.getElementById('confirmacion');
+        const resumen = document.getElementById('resumenCita');
+        const botonNuevaCita = document.getElementById('nuevaCita');
+
+        // Evitar seleccionar fechas anteriores al día actual.
+        const hoy = new Date();
+        const anio = hoy.getFullYear();
+        const mes = String(hoy.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoy.getDate()).padStart(2, '0');
+
+        fecha.min = `${anio}-${mes}-${dia}`;
+
+        formulario.addEventListener('submit', function(evento) {
+            evento.preventDefault();
+
+            if (!formulario.reportValidity()) {
+                return;
+            }
+
+            const nombre = document.getElementById('nombreMascota').value.trim();
+            const servicio = document.getElementById('servicio').value;
+            const fechaElegida = fecha.value;
+            const horaElegida = document.getElementById('hora').value;
+
+            if (!nombre) {
+                document.getElementById('nombreMascota').setCustomValidity(
+                    'Ingresa el nombre de la mascota.'
+                );
+                document.getElementById('nombreMascota').reportValidity();
+                document.getElementById('nombreMascota').setCustomValidity('');
+                return;
+            }
+
+            const [anioFecha, mesFecha, diaFecha] = fechaElegida.split('-');
+            const fechaFormateada = `${diaFecha}/${mesFecha}/${anioFecha}`;
+
+            const [horas, minutos] = horaElegida.split(':');
+            const horaNumero = Number(horas);
+            const horaFormateada =
+                `${horaNumero % 12 || 12}:${minutos} ${horaNumero >= 12 ? 'p. m.' : 'a. m.'}`;
+
+            const datos = [
+                ['Mascota', nombre],
+                ['Servicio', servicio],
+                ['Fecha sugerida', fechaFormateada],
+                ['Hora sugerida', horaFormateada]
+            ];
+
+            resumen.replaceChildren();
+
+            datos.forEach(function(dato) {
+                const elemento = document.createElement('li');
+                const etiqueta = document.createElement('strong');
+
+                etiqueta.textContent = dato[0] + ': ';
+                elemento.appendChild(etiqueta);
+                elemento.appendChild(document.createTextNode(dato[1]));
+                resumen.appendChild(elemento);
+            });
+
+            confirmacion.style.display = 'block';
+            confirmacion.focus();
+        });
+
+        botonNuevaCita.addEventListener('click', function() {
+            formulario.reset();
+            confirmacion.style.display = 'none';
+            fecha.min = `${anio}-${mes}-${dia}`;
+            document.getElementById('nombreMascota').focus();
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

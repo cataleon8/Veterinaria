@@ -1,0 +1,53 @@
+﻿Archivo de pruebas;Prueba;Resultado;Segundos
+pruebas/test_demo_sin_base;test_contar_usuarios;PASÓ;0.284
+pruebas/test_vistas_clientes;test_veterinarios_muestra_el_equipo_medico;PASÓ;0.071
+pruebas/test_vistas_mascotas;test_inicio_muestra_el_catalogo_de_productos;PASÓ;0.038
+pruebas/test_vistas_mascotas;test_inicio_refleja_las_cantidades_del_carrito;PASÓ;0.015
+pruebas/test_vistas_mascotas;test_paginas_informativas_responden_correctamente[adopcion-adopcion.html-Encuentra a tu nuevo mejor amigo];PASÓ;0.008
+pruebas/test_vistas_mascotas;test_paginas_informativas_responden_correctamente[citas-citas.html-Programa una cita m\xe9dica];PASÓ;0.012
+pruebas/test_vistas_mascotas;test_citas_incluye_los_campos_del_formulario;PASÓ;0.008
+pruebas/test_vistas_mascotas;test_carrito_vacio_muestra_el_estado_inicial;PASÓ;0.009
+pruebas/test_vistas_mascotas;test_carrito_muestra_productos_y_totales;PASÓ;0.012
+pruebas/test_vistas_mascotas;test_agregar_al_carrito_guarda_el_producto_y_redirige;PASÓ;0.013
+pruebas/test_vistas_mascotas;test_agregar_al_carrito_muestra_mensaje_de_exito;PASÓ;0.012
+pruebas/test_vistas_mascotas;test_sumar_producto_incrementa_la_cantidad;PASÓ;0.013
+pruebas/test_vistas_mascotas;test_restar_producto_desde_una_unidad_lo_elimina;PASÓ;0.014
+pruebas/test_vistas_mascotas;test_eliminar_producto_lo_quita_del_carrito;PASÓ;0.014
+pruebas/test_vistas_mascotas;test_vaciar_carrito_lo_deja_vacio;PASÓ;0.014
+pruebas/test_vistas_mascotas;test_las_acciones_del_carrito_solo_aceptan_post[agregar_al_carrito-args0];PASÓ;0.007
+pruebas/test_vistas_mascotas;test_las_acciones_del_carrito_solo_aceptan_post[sumar_producto-args1];PASÓ;0.006
+pruebas/test_vistas_mascotas;test_las_acciones_del_carrito_solo_aceptan_post[restar_producto-args2];PASÓ;0.008
+pruebas/test_vistas_mascotas;test_las_acciones_del_carrito_solo_aceptan_post[eliminar_producto-args3];PASÓ;0.006
+pruebas/test_vistas_mascotas;test_las_acciones_del_carrito_solo_aceptan_post[vaciar_carrito-args4];PASÓ;0.009
+pruebas/test_carrito;test_formato_precio_usa_puntos_de_miles[0-$ 0];PASÓ;0.002
+pruebas/test_carrito;test_formato_precio_usa_puntos_de_miles[999-$ 999];PASÓ;0.002
+pruebas/test_carrito;test_formato_precio_usa_puntos_de_miles[1000-$ 1.000];PASÓ;0.004
+pruebas/test_carrito;test_formato_precio_usa_puntos_de_miles[79900-$ 79.900];PASÓ;0.002
+pruebas/test_carrito;test_formato_precio_usa_puntos_de_miles[1234567-$ 1.234.567];PASÓ;0.002
+pruebas/test_carrito;test_catalogo_tiene_los_productos_esperados;PASÓ;0.004
+pruebas/test_carrito;test_agregar_producto_incrementa_la_cantidad_existente;PASÓ;0.003
+pruebas/test_carrito;test_agregar_producto_no_supera_el_maximo;PASÓ;0.003
+pruebas/test_carrito;test_cambiar_cantidad_suma_unidades;PASÓ;0.004
+pruebas/test_carrito;test_cambiar_cantidad_resta_unidades;PASÓ;0.004
+pruebas/test_carrito;test_cambiar_cantidad_elimina_el_producto_al_llegar_a_cero;PASÓ;0.002
+pruebas/test_carrito;test_eliminar_producto_quita_solo_ese_producto;PASÓ;0.004
+pruebas/test_context_processor;test_contador_del_carrito_es_cero_sin_productos;PASÓ;0.003
+pruebas/test_context_processor;test_contador_del_carrito_suma_las_cantidades;PASÓ;0.002
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[inicio-kwargs0-/];PASÓ;0.004
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[adopcion-kwargs1-/mascotas/adopcion/];PASÓ;0.003
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[citas-kwargs2-/mascotas/citas/];PASÓ;0.003
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[carrito-kwargs3-/mascotas/carrito/];PASÓ;0.003
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[agregar_al_carrito-kwargs4-/mascotas/carrito/agregar/collar-gps/];PASÓ;0.003
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[sumar_producto-kwargs5-/mascotas/carrito/collar-gps/sumar/];PASÓ;0.002
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[restar_producto-kwargs6-/mascotas/carrito/collar-gps/restar/];PASÓ;0.003
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[eliminar_producto-kwargs7-/mascotas/carrito/collar-gps/eliminar/];PASÓ;0.004
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[vaciar_carrito-kwargs8-/mascotas/carrito/vaciar/];PASÓ;0.002
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[registro_clientes-kwargs9-/clientes/registro/];PASÓ;0.002
+pruebas/test_urls;test_reverse_devuelve_la_ruta_esperada[veterinarios-kwargs10-/clientes/veterinarios/];PASÓ;0.005
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/-inicio-inicio];PASÓ;0.002
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/mascotas/adopcion/-adopcion-adopcion];PASÓ;0.002
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/mascotas/citas/-citas-citas];PASÓ;0.002
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/mascotas/carrito/-ver_carrito-carrito];PASÓ;0.004
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/mascotas/carrito/agregar/collar-gps/-agregar_al_carrito-agregar_al_carrito];PASÓ;0.003
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/clientes/registro/-registro-registro_clientes];PASÓ;0.002
+pruebas/test_urls;test_resolve_apunta_a_la_vista_correcta[/clientes/veterinarios/-veterinarios-veterinarios];PASÓ;0.004
